@@ -36,8 +36,8 @@
 ^vignettes/.*[.]html$
 ^vignettes/.*[.]R$
 ^dev$
-^[.]codex$
 ^CONTRIBUTING[.]md$
 ^CITATION[.]cff$
 ^cran-comments[.]md$
 ^LICENSE[.]md$
+^\.[^/]*$
