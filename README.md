@@ -1,5 +1,5 @@
 
-# funcml
+# funcml <img src="man/figures/logo.png" align="right" height="139" alt="funcml hex logo: ginkgo leaves" />
 
 [![R-CMD-check](https://github.com/ielbadisy/funcml/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ielbadisy/funcml/actions/workflows/R-CMD-check.yaml)
 [![CRAN
