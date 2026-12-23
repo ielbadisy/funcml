@@ -198,8 +198,10 @@ test_that("mlp runs on the densemlp engine for regression, binary and multiclass
 
 test_that("mlp warns on arguments the densemlp engine does not support", {
   spec <- list(hidden_units = 4L, epochs = 5L, patience = 2L)
+  # weight_decay only exists from densemlp 0.9.3.
+  wd <- if (utils::packageVersion("densemlp") >= "0.9.3") list(weight_decay = 1e-3)
   expect_warning(
-    fit(mpg ~ wt + hp, mtcars, "mlp", spec = c(spec, list(activation = "tanh", weight_decay = 1e-3))),
+    fit(mpg ~ wt + hp, mtcars, "mlp", spec = c(spec, list(activation = "tanh"), wd)),
     "ignores: activation = tanh\\.$"
   )
   expect_no_warning(
