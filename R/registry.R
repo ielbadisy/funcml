@@ -1212,7 +1212,10 @@ build_registry <- function() {
     bart = list(
       package = "dbarts",
       tasks = c("regression", "classification"),
-      defaults = list(ntree = 200, ndpost = 1000, nskip = 100, keeptrees = TRUE, verbose = FALSE),
+      ## k, power and base are the BART priors: k shrinks the leaf values, power and base set the
+      ## tree-depth prior. They matter more than ntree, so they have to be reachable from tune().
+      defaults = list(ntree = 200, ndpost = 1000, nskip = 100, k = 2, power = 2, base = 0.95,
+                      keeptrees = TRUE, verbose = FALSE),
       supports = list(prob = TRUE, multiclass = FALSE, importance = FALSE),
       fit_xy = function(X, y, spec, task, ...) {
         assert_package("dbarts", "bart")
@@ -1225,6 +1228,9 @@ build_registry <- function() {
           ntree = spec$ntree,
           ndpost = spec$ndpost,
           nskip = spec$nskip,
+          k = spec$k,
+          power = spec$power,
+          base = spec$base,
           keeptrees = spec$keeptrees,
           verbose = spec$verbose
         )

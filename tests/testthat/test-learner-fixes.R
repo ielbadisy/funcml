@@ -242,3 +242,19 @@ test_that("stacking fits its meta-learner on out-of-fold base predictions", {
             spec = c(spec, list(folds = 3L)), seed = 1)
   expect_equal(f4$state$folds, 3L)
 })
+
+test_that("bart forwards the k, power and base priors", {
+  skip_if_not_installed("dbarts")
+  set.seed(41)
+  dat <- data.frame(x1 = rnorm(120), x2 = rnorm(120))
+  dat$y <- factor(ifelse(dat$x1 + rnorm(120, sd = 0.5) > 0, "b", "a"))
+  spec <- list(ndpost = 50, nskip = 20)
+  p <- function(extra) {
+    f <- fit(y ~ x1 + x2, dat, "bart", spec = c(spec, extra), seed = 1)
+    predict(f, dat, type = "prob")[, "b"]
+  }
+  expect_gt(mean(abs(p(list(k = 0.5)) - p(list(k = 5)))), 1e-3)     # k was unreachable before
+  expect_gt(mean(abs(p(list(power = 1)) - p(list(power = 4)))), 1e-3)
+  g <- defaulttunegrid("bart")
+  expect_true(all(c("ntree", "k", "power") %in% names(g)))
+})
