@@ -66,7 +66,7 @@ defaulttunegrid <- function(model, data = NULL, formula = NULL) {
     ctree = g(mincriterion = c(0.9, 0.95, 0.99)),
     cforest = g(ntree = 200, mtry = mtry, mincriterion = c(0, 0.5, 0.9)),
     lightgbm = g(num_leaves = c(7, 15, 31), learning_rate = c(0.02, 0.05, 0.1), nrounds = c(100, 300)),
-    bart = g(ntree = c(50, 100, 200)),
+    bart = g(ntree = c(50, 200), k = c(1, 2, 3), power = c(2, 3)),
     xgboost = g(max_depth = c(2, 4, 6), eta = c(0.05, 0.1, 0.3), nrounds = c(100, 300)),
     fastgbm = g(max_depth = c(3, 5, 7), learning_rate = c(0.05, 0.1), ntrees = c(100, 300)),
     NULL

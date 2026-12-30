@@ -1,3 +1,11 @@
+# funcml 0.9.25
+
+* `fit(model = "bart")` forwards `spec$k`, `spec$power` and `spec$base` to `dbarts::bart()`; they were
+  silently ignored, so every BART fit used the dbarts defaults (`k = 2`, `power = 2`, `base = 0.95`)
+  whatever the spec asked for. `k` shrinks the leaf values and `power`/`base` set the tree-depth prior,
+  so only `ntree` was in fact tunable. `defaulttunegrid("bart")` now varies `ntree`, `k` and `power`
+  (12 candidates, was 3 values of `ntree`).
+
 # funcml 0.9.24
 
 * `fit(model = "densemlp")` and `fit(model = "mlp")` forward `spec$weight_decay` (L2 penalty, needs
